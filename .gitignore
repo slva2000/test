@@ -1,0 +1,9 @@
+/node_modules
+/vendor
+/.idea
+/docker/db_data
+composer.json
+composer.lock
+docker-compose.yml
+package.json
+package-lock.json
