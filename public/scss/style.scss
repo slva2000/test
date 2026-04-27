@@ -1,0 +1,125 @@
+// 1. Переменные (для удобного управления всем сразу)
+$dark: #34495e;
+$gray: #7f8c8d;
+$title-color: #2c3e50;
+$border-color: #f4f4f4;
+$width: 1100px;
+
+// 2. Общие сбросы и миксины (условно)
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  margin: 0;
+  color: $gray;
+  line-height: 1.6;
+}
+
+// Универсальный контейнер
+.content-box {
+  width: 90%;
+  max-width: $width;
+  margin: 0 auto;
+}
+
+// 3. Шапка и Футер (объединяем похожие стили)
+.top-panel, .site-footer {
+  background: $dark;
+  color: #fff;
+  padding: 20px 0;
+}
+
+.top-panel {
+  margin-bottom: 30px;
+  .site-name { font-size: 1.3rem; font-weight: 700; }
+}
+
+.site-footer {
+  padding: 50px 0;
+  margin-top: 50px;
+  text-align: center;
+  color: #ddd;
+}
+
+// 4. Типографика и ссылки
+h1, h2, h3 { color: $title-color; margin: 0 0 10px 0; }
+
+.link-all, .btn-more {
+  text-decoration: none;
+  font-size: 13px;
+  color: $gray;
+  transition: 0.3s;
+  &:hover { color: $dark; }
+}
+
+.btn-more {
+  font-weight: 600;
+  color: $dark;
+  border-bottom: 1px solid $dark;
+}
+
+// 5. Сетки и списки
+.items-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -15px;
+
+  // Универсальная карточка (для главной и категорий)
+  .item-post {
+    width: 33.333%;
+    padding: 0 15px;
+    margin-bottom: 30px;
+
+    @media (max-width: 992px) { width: 50%; }
+    @media (max-width: 600px) { width: 100%; }
+
+    .preview {
+      height: 200px;
+      background: #eee;
+      margin-bottom: 12px;
+      img { width: 100%; height: 100%; object-fit: cover; }
+    }
+  }
+
+  // Модификатор для списка в столбик (страница категории)
+  &.column {
+    flex-direction: column;
+    .item-post {
+      width: 100%;
+      border-bottom: 1px solid $border-color;
+      padding-bottom: 20px;
+    }
+  }
+}
+
+// 6. Страница статьи (Post)
+.full-post {
+  .main-title { font-size: 2.2rem; line-height: 1.2; }
+
+  .meta-data {
+    font-size: 14px;
+    color: #999;
+    margin-bottom: 20px;
+    .divider { margin: 0 10px; color: #ccc; }
+  }
+
+  .main-photo {
+    margin: 20px 0 30px;
+    img { width: 100%; border-radius: 5px; }
+  }
+
+  .article-text {
+    font-size: 1.15rem;
+    color: #333;
+    p { margin-bottom: 20px; }
+  }
+}
+
+// 7. Вспомогательные классы
+.category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 2px solid $border-color;
+  margin-bottom: 25px;
+}
